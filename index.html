@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="CecyGeo: aprende geometría analítica y estadística descriptiva con calculadoras y actividades interactivas.">
+  <title>CecyGeo | Matemáticas interactivas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-page="inicio">
+        <span class="brand-mark">G<span>+</span></span>
+        <span><strong>CecyGeo</strong><small>MATEMÁTICAS EN MOVIMIENTO</small></span>
+      </a>
+      <div class="side-label">APRENDIZAJE</div>
+      <nav class="main-nav">
+        <button class="nav-link active" data-page="inicio"><span>⌂</span> Inicio</button>
+        <button class="nav-link" data-page="punto-medio"><span>◉</span> Punto medio</button>
+        <button class="nav-link" data-page="distancia"><span>↗</span> Distancia entre puntos</button>
+        <button class="nav-link" data-page="estadistica"><span>▥</span> Estadística descriptiva</button>
+        <button class="nav-link" data-page="gps"><span>◎</span> GPS y mapa</button>
+        <button class="nav-link" data-page="repaso"><span>✦</span> Reto matemático</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="side-card"><span class="side-card-icon">✧</span><strong>Aprende haciendo</strong>
+          <p>Explora, calcula y comprueba tus resultados.</p>
+        </div>
+        <span class="version">CECYGEO · PROYECTO ESCOLAR</span>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb">Aula virtual <span>/</span> <strong id="crumb">Inicio</strong></div>
+        <div class="top-actions"><span class="status-dot"></span><span>Modo interactivo</span>
+          <div class="avatar">GM</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-inicio">
+        <div class="hero">
+          <div class="hero-copy">
+            <span class="eyebrow"><i></i> GEOMETRÍA ANALÍTICA</span>
+            <h1>Las matemáticas<br>se entienden <em>explorando.</em></h1>
+            <p>Descubre cómo se relacionan los puntos, las distancias y las coordenadas. Aprende con ejemplos y
+              herramientas que puedes manipular.</p>
+            <button class="primary-btn" data-page="punto-medio">Comenzar a aprender <span>→</span></button>
+          </div>
+          <div class="hero-art" aria-label="Ilustración de plano cartesiano">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="axis-x"></div>
+            <div class="axis-y"></div>
+            <div class="plot-point p-a"><b>A</b></div>
+            <div class="plot-point p-b"><b>B</b></div>
+            <div class="plot-point p-m"><b>M</b></div>
+            <div class="plot-line"></div>
+            <span class="coord c-a">A (−4, 2)</span><span class="coord c-b">B (4, −2)</span>
+            <span class="art-tag">x · y</span>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="eyebrow">TU RUTA DE APRENDIZAJE</span>
+            <h2>Explora los conceptos</h2>
+          </div><span class="muted">4 módulos · 1 reto</span>
+        </div>
+        <div class="module-grid">
+          <article class="module-card" data-open="punto-medio">
+            <div class="module-icon purple">◉</div><span class="module-number">MÓDULO 01</span>
+            <h3>Punto medio</h3>
+            <p>Encuentra el centro exacto entre dos puntos de un plano.</p>
+            <div class="card-bottom"><span>Ver módulo</span><b>↗</b></div>
+          </article>
+          <article class="module-card" data-open="distancia">
+            <div class="module-icon blue">↗</div><span class="module-number">MÓDULO 02</span>
+            <h3>Distancia entre puntos</h3>
+            <p>Calcula la longitud que separa dos coordenadas.</p>
+            <div class="card-bottom"><span>Ver módulo</span><b>↗</b></div>
+          </article>
+          <article class="module-card" data-open="estadistica">
+            <div class="module-icon blue">▥</div><span class="module-number">MÓDULO 04</span>
+            <h3>Estadística descriptiva</h3>
+            <p>Analiza conjuntos de datos con media, mediana, moda y desviación estándar.</p>
+            <div class="card-bottom"><span>Ver módulo</span><b>↗</b></div>
+          </article>
+          <article class="module-card" data-open="gps">
+            <div class="module-icon green">◎</div><span class="module-number">MÓDULO 03</span>
+            <h3>GPS y mapa</h3>
+            <p>Relaciona las coordenadas con ubicaciones reales.</p>
+            <div class="card-bottom"><span>Ver módulo</span><b>↗</b></div>
+          </article>
+        </div>
+        <div class="bottom-banner">
+          <div class="banner-symbol">✦</div>
+          <div><strong>¿Listo para poner a prueba lo aprendido?</strong>
+            <p>Resuelve un pequeño reto y comprueba cuánto dominas.</p>
+          </div><button class="outline-btn" data-page="repaso">Ir al reto <span>→</span></button>
+        </div>
+      </section>
+
+      <section class="page" id="page-punto-medio">
+        <div class="page-intro"><span class="eyebrow">MÓDULO 01 · GEOMETRÍA ANALÍTICA</span>
+          <h1>Punto medio</h1>
+          <p>Encuentra el punto que está exactamente a la misma distancia de dos extremos de un segmento.</p>
+        </div>
+        <div class="learning-layout">
+          <div class="content-column">
+            <article class="info-card">
+              <div class="card-kicker">CONCEPTO</div>
+              <h2>¿Qué es el punto medio?</h2>
+              <p>Es el punto que se encuentra exactamente a la misma distancia entre dos puntos A y B. En el plano
+                cartesiano, representa el centro del segmento que une ambos puntos.</p>
+              <div class="mini-visual"><span class="dot-label">A</span>
+                <div class="mini-line"><i></i></div><span class="dot-label">B</span>
+                <div class="mid-label">M</div>
+              </div>
+            </article>
+            <article class="formula-card">
+              <div><span class="card-kicker">FÓRMULA</span>
+                <h2>Promedio de coordenadas</h2>
+                <p>Se suman las coordenadas correspondientes y se divide cada resultado entre dos.</p>
+              </div>
+              <div class="formula">M = <span>( x₁ + x₂ ) / 2</span> , <span>( y₁ + y₂ ) / 2</span></div>
+            </article>
+            <article class="example-card"><span class="card-kicker">EJEMPLO RESUELTO</span>
+              <h3>A(2, 4) y B(6, 8)</h3>
+              <p>Mx = (2 + 6) ÷ 2 = 4</p>
+              <p>My = (4 + 8) ÷ 2 = 6</p>
+              <div class="answer-line">✓ Punto medio: <strong>M(4, 6)</strong></div>
+            </article>
+          </div>
+          <div class="tool-card">
+            <div class="tool-header">
+              <div><span class="card-kicker">LABORATORIO</span>
+                <h2>Calculadora interactiva</h2>
+              </div><span class="live-pill">● EN VIVO</span>
+            </div>
+            <p class="tool-hint">Modifica las coordenadas y calcula el punto medio.</p>
+            <div class="coordinate-inputs">
+              <div class="input-row"><label><span class="legend-dot red"></span>Punto A</label><input id="mx1"
+                  type="number" value="-4" step="any" aria-label="Coordenada x del punto A"><input id="my1"
+                  type="number" value="2" step="any" aria-label="Coordenada y del punto A"></div>
+              <div class="input-row"><label><span class="legend-dot green"></span>Punto B</label><input id="mx2"
+                  type="number" value="4" step="any" aria-label="Coordenada x del punto B"><input id="my2" type="number"
+                  value="-2" step="any" aria-label="Coordenada y del punto B"></div>
+            </div>
+            <div class="button-row"><button class="primary-btn small" id="calcMid">Calcular y graficar</button><button
+                class="soft-btn" id="clearMid">Limpiar</button></div>
+            <div class="result-box" id="midResult" aria-live="polite">Ingresa los puntos y pulsa calcular.</div>
+            <div class="graph-toolbar"><span>PLANO CARTESIANO</span>
+              <div><button class="icon-btn" id="midZoomIn" aria-label="Acercar">＋</button><button class="icon-btn"
+                  id="midZoomOut" aria-label="Alejar">－</button><button class="icon-btn" id="midReset"
+                  aria-label="Reiniciar">↺</button></div>
+            </div>
+            <canvas class="graph" id="midCanvas" width="700" height="430"></canvas>
+            <div class="graph-legend"><span><i class="legend-dot red"></i> Punto A</span><span><i
+                  class="legend-dot green"></i> Punto B</span><span><i class="legend-dot yellow"></i> Punto medio</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-distancia">
+        <div class="page-intro"><span class="eyebrow">MÓDULO 02 · GEOMETRÍA ANALÍTICA</span>
+          <h1>Distancia entre dos puntos</h1>
+          <p>Mide la longitud del segmento que conecta dos puntos en un plano cartesiano.</p>
+        </div>
+        <div class="learning-layout">
+          <div class="content-column">
+            <article class="info-card">
+              <div class="card-kicker">CONCEPTO</div>
+              <h2>¿Qué es la distancia?</h2>
+              <p>Es la longitud del segmento de recta que conecta dos puntos. Se obtiene aplicando el Teorema de
+                Pitágoras a las diferencias entre sus coordenadas X y Y.</p>
+              <div class="distance-visual"><span>A</span>
+                <div class="triangle"><i></i><b>d</b></div><span>B</span>
+              </div>
+            </article>
+            <article class="formula-card">
+              <div><span class="card-kicker">FÓRMULA</span>
+                <h2>Teorema de Pitágoras</h2>
+                <p>Calcula la raíz cuadrada de la suma de los cuadrados de las diferencias.</p>
+              </div>
+              <div class="formula">d = √<span>(x₂ − x₁)² + (y₂ − y₁)²</span></div>
+            </article>
+            <article class="example-card"><span class="card-kicker">EJEMPLO RESUELTO</span>
+              <h3>A(1, 2) y B(4, 6)</h3>
+              <p>d = √[(4 − 1)² + (6 − 2)²]</p>
+              <p>d = √(9 + 16) = √25</p>
+              <div class="answer-line">✓ Distancia: <strong>5 unidades</strong></div>
+            </article>
+          </div>
+          <div class="tool-card">
+            <div class="tool-header">
+              <div><span class="card-kicker">LABORATORIO</span>
+                <h2>Calculadora de distancia</h2>
+              </div><span class="live-pill">● EN VIVO</span>
+            </div>
+            <p class="tool-hint">Escribe las coordenadas de los dos puntos.</p>
+            <div class="coordinate-inputs">
+              <div class="input-row"><label><span class="legend-dot red"></span>Punto A</label><input id="dx1"
+                  type="number" value="-3" step="any" aria-label="Coordenada x del punto A"><input id="dy1"
+                  type="number" value="-2" step="any" aria-label="Coordenada y del punto A"></div>
+              <div class="input-row"><label><span class="legend-dot green"></span>Punto B</label><input id="dx2"
+                  type="number" value="3" step="any" aria-label="Coordenada x del punto B"><input id="dy2" type="number"
+                  value="2" step="any" aria-label="Coordenada y del punto B"></div>
+            </div>
+            <div class="button-row"><button class="primary-btn small" id="calcDist">Calcular y graficar</button><button
+                class="soft-btn" id="clearDist">Limpiar</button></div>
+            <div class="result-box" id="distResult" aria-live="polite">Ingresa los puntos y pulsa calcular.</div>
+            <div class="graph-toolbar"><span>PLANO CARTESIANO</span>
+              <div><button class="icon-btn" id="distZoomIn" aria-label="Acercar">＋</button><button class="icon-btn"
+                  id="distZoomOut" aria-label="Alejar">－</button><button class="icon-btn" id="distReset"
+                  aria-label="Reiniciar">↺</button></div>
+            </div>
+            <canvas class="graph" id="distCanvas" width="700" height="430"></canvas>
+            <div class="graph-legend"><span><i class="legend-dot red"></i> Punto A</span><span><i
+                  class="legend-dot green"></i> Punto B</span><span><i class="legend-dot blue"></i> Distancia</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-estadistica">
+        <div class="page-intro"><span class="eyebrow">MÓDULO 04 · ANÁLISIS DE DATOS</span>
+          <h1>Estadística descriptiva</h1>
+          <p>Organiza un conjunto de datos y utiliza medidas estadísticas para describir su comportamiento.</p>
+        </div>
+        <div class="stats-layout">
+          <div class="content-column">
+            <article class="info-card">
+              <div class="card-kicker">CONCEPTOS CLAVE</div>
+              <h2>¿Qué nos dicen los datos?</h2>
+              <p>Las medidas de tendencia central resumen un conjunto de datos mediante un valor representativo. La
+                desviación estándar indica qué tan separados están los datos respecto a la media.</p>
+            </article>
+            <article class="formula-card">
+              <div><span class="card-kicker">MEDIA ARITMÉTICA</span>
+                <h2>El promedio</h2>
+                <p>Se suman todos los valores y se divide entre la cantidad de datos.</p>
+              </div>
+              <div class="formula">x̄ = Σx / N</div>
+            </article>
+            <article class="formula-card">
+              <div><span class="card-kicker">MEDIANA</span>
+                <h2>El valor central</h2>
+                <p>Ordena los datos. Si hay una cantidad impar, toma el del centro; si es par, promedia los dos
+                  centrales.</p>
+              </div>
+              <div class="formula">Me = dato(s) central(es)</div>
+            </article>
+            <article class="formula-card">
+              <div><span class="card-kicker">MODA</span>
+                <h2>El valor más frecuente</h2>
+                <p>Es el dato que aparece más veces. Puede haber una moda, varias o ninguna si todos aparecen con la
+                  misma frecuencia.</p>
+              </div>
+              <div class="formula">Mo = valor con mayor frecuencia</div>
+            </article>
+            <article class="formula-card">
+              <div><span class="card-kicker">DESVIACIÓN ESTÁNDAR</span>
+                <h2>La dispersión</h2>
+                <p>Mide cuánto se alejan, en promedio cuadrático, los valores respecto a la media. Puede calcularse para
+                  toda una población o para una muestra.</p>
+              </div>
+              <div class="formula">σ = √[Σ(x − x̄)² / N]</div>
+              <p class="stats-footnote">Para una muestra se utiliza s = √[Σ(x − x̄)² / (n − 1)].</p>
+            </article>
+          </div>
+          <div class="tool-card stats-tool">
+            <div class="tool-header">
+              <div><span class="card-kicker">LABORATORIO ESTADÍSTICO</span>
+                <h2>Calculadora de medidas</h2>
+              </div><span class="live-pill">● EN VIVO</span>
+            </div>
+            <p class="tool-hint">Escribe tus datos separados por comas. Puedes usar números enteros o decimales.</p>
+            <label class="stats-label" for="statsData">Conjunto de datos</label>
+            <textarea id="statsData" rows="3" placeholder="Ej. 4, 6, 6, 8, 10, 6, 8">4, 6, 6, 8, 10, 6, 8</textarea>
+            <div class="stats-options"><label for="stdType">Tipo de desviación estándar</label><select id="stdType">
+                <option value="population">Poblacional (se divide entre N)</option>
+                <option value="sample">Muestral (se divide entre n − 1)</option>
+              </select></div>
+            <div class="button-row"><button class="primary-btn small" id="calcStats">Calcular medidas</button><button
+                class="soft-btn" id="clearStats">Limpiar</button></div>
+            <div class="stats-error" id="statsError" aria-live="polite"></div>
+            <div id="statsResults" class="stats-results" aria-live="polite">
+              <div class="stats-placeholder">Ingresa un conjunto de datos y pulsa <strong>Calcular medidas</strong> para
+                ver los resultados.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="page-gps">
+        <div class="page-intro"><span class="eyebrow">MÓDULO 03 · APLICACIÓN EN EL MUNDO REAL</span>
+          <h1>GPS y mapa</h1>
+          <p>Las coordenadas permiten representar ubicaciones y calcular distancias entre lugares.</p>
+        </div>
+        <div class="gps-layout">
+          <div class="content-column">
+            <article class="info-card">
+              <div class="card-kicker">¿CÓMO FUNCIONA?</div>
+              <h2>La geometría también nos ubica</h2>
+              <p>El Sistema de Posicionamiento Global (GPS) utiliza señales de satélites para determinar una ubicación
+                en la Tierra. Con las coordenadas de latitud y longitud podemos localizar un lugar en el mapa.</p>
+            </article>
+            <article class="info-card gps-steps">
+              <div class="card-kicker">PASOS DEL GPS</div>
+              <div class="step"><b>01</b>
+                <div><strong>Satélites</strong>
+                  <p>Envían señales que permiten estimar la posición del receptor.</p>
+                </div>
+              </div>
+              <div class="step"><b>02</b>
+                <div><strong>Distancia</strong>
+                  <p>El sistema estima la distancia a varios satélites mediante sus señales.</p>
+                </div>
+              </div>
+              <div class="step"><b>03</b>
+                <div><strong>Triangulación</strong>
+                  <p>Combina varias mediciones para determinar una ubicación aproximada.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="tool-card map-card">
+            <div class="tool-header">
+              <div><span class="card-kicker">EXPLORADOR GEOGRÁFICO</span>
+                <h2>Ubicación en el mapa</h2>
+              </div><span class="live-pill">● INTERACTIVO</span>
+            </div>
+            <p class="tool-hint">Prueba con Tenango del Valle, México, o escribe otras coordenadas.</p>
+            <div class="gps-inputs"><label>Latitud<input id="latitude" type="number" value="19.0985"
+                  step="any"></label><label>Longitud<input id="longitude" type="number" value="-99.5904"
+                  step="any"></label></div>
+            <div class="button-row"><button class="primary-btn small" id="showMap">⌖ Mostrar en el mapa</button><button
+                class="soft-btn" id="useExample">Usar ejemplo</button></div>
+            <div id="map" class="map"></div>
+            <p class="map-note" id="mapStatus">Ubicación de ejemplo: Tenango del Valle, Estado de México.</p>
+            <div class="coordinate-summary"><span>LATITUD <strong id="latSummary">19.0985°</strong></span><span>LONGITUD
+                <strong id="lonSummary">−99.5904°</strong></span></div>
+          </div>
+        </div>
+        <article class="summary-table">
+          <div class="card-kicker">RESUMEN</div>
+          <h2>Lo que aprendimos</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Concepto</th>
+                  <th>Fórmula / idea</th>
+                  <th>¿Para qué sirve?</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Punto medio</td>
+                  <td>M = ((x₁+x₂)/2, (y₁+y₂)/2)</td>
+                  <td>Encontrar el centro entre dos puntos.</td>
+                </tr>
+                <tr>
+                  <td>Distancia</td>
+                  <td>d = √[(x₂−x₁)²+(y₂−y₁)²]</td>
+                  <td>Medir la separación entre dos puntos.</td>
+                </tr>
+                <tr>
+                  <td>GPS y mapa</td>
+                  <td>Latitud + longitud</td>
+                  <td>Representar una ubicación en la Tierra.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <section class="page" id="page-repaso">
+        <div class="page-intro"><span class="eyebrow">COMPRUEBA LO QUE SABES</span>
+          <h1>Reto matemático</h1>
+          <p>Responde las preguntas y descubre cuánto aprendiste en CecyGeo.</p>
+        </div>
+        <div class="quiz-wrap">
+          <div class="quiz-top">
+            <div><span class="card-kicker">EVALUACIÓN RÁPIDA</span>
+              <h2>¿Puedes resolverlo?</h2>
+            </div><span class="question-count" id="questionCount">PREGUNTA 1 DE 5</span>
+          </div>
+          <div class="progress-track">
+            <div id="quizProgress"></div>
+          </div>
+          <div id="quizContent"></div>
+          <div class="quiz-footer"><span id="quizFeedback">Selecciona una respuesta para continuar.</span><button
+              class="primary-btn small" id="nextQuestion" disabled>Comprobar respuesta →</button></div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>CecyGeo © 2026</span><span>Aprender matemáticas es descubrir conexiones.</span>
+      </footer>
+    </main>
+  </div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
